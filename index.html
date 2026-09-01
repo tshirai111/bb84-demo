@@ -28,19 +28,89 @@
 
   <section id="rule" class="panel active">
     <div class="card">
-      <h2>基本法則：光子を測る</h2><p class="muted">入力状態を選び、どちらの基底で測定するか選んでください。同じ条件でも、量子力学では結果が確率的になる場合があります。</p>
-      <h3>1. 入力状態</h3><div class="grid4" id="stateChoices"><button class="choice" data-state="0">|0⟩</button><button class="choice" data-state="1">|1⟩</button><button class="choice" data-state="+">|+⟩</button><button class="choice" data-state="-">|−⟩</button></div>
-      <h3>2. 測定する向き</h3><div class="grid2" id="basisChoices"><button class="choice basis-btn" data-basis="Z">0 / 1 基底<small>Z 基底</small></button><button class="choice basis-btn" data-basis="X">+ / − 基底<small>X 基底</small></button></div>
-      <div style="height:12px"></div><button id="measureBtn" class="primary">1個の光子を測定する</button>
-      <div id="ruleResult" class="result hidden"><div class="muted">測定結果</div><div id="ruleOutcome" class="big"></div><div id="ruleExplanation"></div></div>
+      <h2>基本法則：光子を測る</h2><p class="muted">光子の偏光の向きを選び、偏光板を置く向きを選んでください。同じ条件でも、量子力学では光子が検出されるかどうかが確率的になる場合があります。</p>
+      <h3>1. 入力状態</h3><div class="grid4" id="stateChoices"><button class="choice" data-state="0"><span style="font-size:30px">│</span><br>縦（1, ＋）</button><button class="choice" data-state="1"><span style="font-size:30px">─</span><br>横（0, ＋）</button><button class="choice" data-state="+"><span style="font-size:30px">／</span><br>斜め上（1, ×）</button><button class="choice" data-state="-"><span style="font-size:30px">＼</span><br>斜め下（0, ×）</button></div>
+      <h3>2. 測定する向き</h3><div class="grid2" id="basisChoices"><button class="choice basis-btn" data-basis="Z"><span style="font-size:28px">│</span> 縦向きの偏光板<small>＋ の向き</small></button><button class="choice basis-btn" data-basis="X"><span style="font-size:28px">／</span> 斜め上向きの偏光板<small>× の向き</small></button></div>
+      <div style="height:12px"></div><button id="measureBtn" class="primary">光子を1個送る</button>
+      <div id="ruleResult" class="result hidden"><div class="muted">1個の光子が届きました</div><div id="ruleOutcome" class="big"></div><div id="ruleExplanation"></div></div>
     </div>
-    <div class="card"><h2>同じ条件で100回測る</h2><p class="muted">上で選んだ入力状態・測定基底をそのまま使って、100個の光子を測定します。</p><button id="hundredBtn" class="secondary" style="width:100%">100回測定する</button><div id="hundredResult" class="result hidden"></div></div>
+    <div class="card"><h2>同じ条件で100回測る</h2><p class="muted">上で選んだ偏光の向き・偏光板の向きをそのまま使って、100個の光子を送ります。</p><button id="hundredBtn" class="secondary" style="width:100%">光子を100個送る</button><div id="hundredResult" class="result hidden"></div></div>
   </section>
 
   <section id="bb84" class="panel">
-    <div id="bb84Intro" class="card"><h2>BB84：Bobになって秘密鍵を作ろう</h2><p>Alice は各光子について、<b>0/1 のビット</b>と<b>Z/X の基底</b>をランダムに選びます。あなたは Bob として、届いた光子をどちらの基底で測るか選んでください。</p><div class="notice">Alice が選んだビットと基底は、測定中は見えません。10個すべて測定した後で基底を公開します。</div><ol class="steps"><li>光子が届く</li><li>Bob が Z 基底または X 基底を選ぶ</li><li>測定結果を記録する</li><li>10個終わったら Alice の基底を公開する</li><li>同じ基底を使った結果だけ残して秘密鍵にする</li></ol><button id="startBB84" class="primary">BB84を始める</button></div>
-    <div id="bb84Game" class="hidden"><div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:end"><div><div class="muted">現在の光子</div><div style="font-size:26px;font-weight:800">Photon <span id="photonNumber">1</span> / 10</div></div><div class="muted">あなたは Bob</div></div><div class="progress"><div id="progressBar"></div></div><div class="photon"><span>Alice</span><span class="arrow">→</span><span class="dot"></span><span class="arrow">→</span><span>Bob</span></div><h3 style="text-align:center">光子が届きました。どちらの向きで測定しますか？</h3><div class="grid2"><button class="choice basis-btn bbBasis" data-basis="Z">0 / 1 基底<small>Z 基底</small></button><button class="choice basis-btn bbBasis" data-basis="X">+ / − 基底<small>X 基底</small></button></div><div id="bbSingleResult" class="result hidden"><div class="muted">Bobの測定結果</div><div id="bbOutcome" class="big"></div><div class="muted">Alice の情報はまだ秘密です。</div><div style="height:10px"></div><button id="nextPhoton" class="primary">次の光子へ</button></div></div></div>
-    <div id="bb84Reveal" class="hidden"><div class="card"><h2>Alice の基底を公開</h2><p>同じ基底を使った光子だけを残します。異なる基底で測った光子は捨てます。</p><div class="table-wrap"><table><thead><tr><th>光子</th><th>Aliceのビット</th><th>Aliceの基底</th><th>Bobの基底</th><th>Bobの結果</th><th>採用?</th></tr></thead><tbody id="resultBody"></tbody></table></div></div><div class="card" style="text-align:center"><h2>共有できた秘密鍵</h2><div id="secretKey" class="key"></div><p id="keyMessage"></p><button id="restartBB84" class="primary">もう一度やる</button></div></div>
+    <div id="bb84Intro" class="card">
+      <h2>BB84：Alice と Bob で共通鍵を作ろう</h2>
+      <p>まず、あなたは <b>Alice</b> になります。</p>
+      <p>あなた（Alice）は、<b>縦（1, ＋）・横（0, ＋）・斜め上（1, ×）・斜め下（0, ×）</b>の4種類から光子を10個選び、相手（Bob）に送ります。</p>
+      <div class="notice">どのタイプの光子にするか、自分で決めましょう。</div>
+      <div style="height:12px"></div>
+      <button id="startAlice" class="primary">Aliceとして光子を選ぶ</button>
+    </div>
+
+    <div id="aliceGame" class="hidden">
+      <div class="card">
+        <div class="muted">あなたは Alice</div>
+        <div style="font-size:26px;font-weight:800">光子 <span id="alicePhotonNumber">1</span> / 10</div>
+        <div class="progress"><div id="aliceProgressBar"></div></div>
+        <h3 style="text-align:center">送る光子のタイプを選んでください</h3>
+        <div class="grid4" id="aliceStateChoices">
+          <button class="choice aliceState" data-state="0"><span style="font-size:30px">│</span><br>縦（1, ＋）</button>
+          <button class="choice aliceState" data-state="1"><span style="font-size:30px">─</span><br>横（0, ＋）</button>
+          <button class="choice aliceState" data-state="+"><span style="font-size:30px">／</span><br>斜め上（1, ×）</button>
+          <button class="choice aliceState" data-state="-"><span style="font-size:30px">＼</span><br>斜め下（0, ×）</button>
+        </div>
+        <div id="aliceChosen" class="result hidden"></div>
+      </div>
+    </div>
+
+    <div id="bobIntro" class="card hidden">
+      <h2>次に、あなたは Bob になります</h2>
+      <p>あなた（Bob）は、届いた光子を<b>縦向きの偏光板（＋の向き）</b>で測るか、<b>斜め上向きの偏光板（×の向き）</b>で測るか選んでください。</p>
+      <div class="notice">相手（Alice）がどのタイプの光子を送ったかは測定中は見えません。10個すべて測定した後で、Alice は「＋のタイプ」か「×のタイプ」かだけを公開します。</div>
+      <ol class="steps">
+        <li>光子が届く</li>
+        <li>あなた（Bob）が偏光板の向きを選ぶ</li>
+        <li>光子が検出されたかどうかを記録する</li>
+        <li>10個終わったら、相手（Alice）は＋のタイプか×のタイプかを公開する</li>
+      </ol>
+      <button id="startBob" class="primary">Bobとして測定を始める</button>
+    </div>
+
+    <div id="bb84Game" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:end"><div><div class="muted">現在の光子</div><div style="font-size:26px;font-weight:800">光子 <span id="photonNumber">1</span> / 10</div></div><div class="muted">あなたは Bob</div></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="photon"><span>Alice</span><span class="arrow">→</span><span class="dot"></span><span class="arrow">→</span><span>Bob</span></div>
+        <h3 style="text-align:center">1個の光子が届きました。偏光板の向きを選んでください。</h3>
+        <div class="grid2"><button class="choice basis-btn bbBasis" data-basis="Z"><span style="font-size:28px">│</span> 縦向きの偏光板<small>＋ の向き</small></button><button class="choice basis-btn bbBasis" data-basis="X"><span style="font-size:28px">／</span> 斜め上向きの偏光板<small>× の向き</small></button></div>
+        <div id="bbSingleResult" class="result hidden"><div class="muted">1個の光子が届きました</div><div id="bbOutcome" class="big"></div><div class="muted">Alice が送った光子のタイプはまだ見えません。</div><div style="height:10px"></div><button id="nextPhoton" class="primary">次の光子へ</button></div>
+      </div>
+    </div>
+
+    <div id="bb84Reveal" class="hidden">
+      <div class="card">
+        <h2>Alice が光子のタイプを公開</h2>
+        <p>Alice は、それぞれの光子が <b>＋のタイプ</b>か<b>×のタイプ</b>かを公開します。Alice の光子のタイプと Bob の偏光板の向きが同じものだけを採用します。</p>
+        <div class="table-wrap"><table><thead><tr><th>光子</th><th>Aliceの光子のタイプ</th><th>Bobの偏光板の向き</th><th>Bobの測定結果</th><th>採用？</th></tr></thead><tbody id="resultBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <button id="backToAlice" class="primary">Alice に戻る</button>
+      </div>
+    </div>
+
+    <div id="aliceConfirm" class="hidden">
+      <div class="card">
+        <h2>Alice から確認する</h2>
+        <p>Alice は、自分がどのタイプの光子を送ったかと、Bob がどの向きの偏光板を選んだかを知ることができます。向きが同じ光子だけを採用します。</p>
+        <div class="table-wrap"><table><thead><tr><th>光子</th><th>Aliceの入力状態</th><th>Bobの偏光板の向き</th><th>採用？</th></tr></thead><tbody id="aliceConfirmBody"></tbody></table></div>
+      </div>
+      <div class="card" style="text-align:center">
+        <h2>共通鍵</h2>
+        <div id="aliceKey" class="key"></div>
+        <p id="aliceKeyMessage"></p>
+        <button id="restartBB84" class="primary">もう一回共通鍵を作る</button>
+      </div>
+    </div>
   </section>
   <footer>このアプリは教育用の簡易BB84体験です。実際の量子鍵配送では、盗聴検出・誤り訂正・プライバシー増幅などの処理も必要です。</footer>
 </div>
@@ -48,24 +118,122 @@
 (() => {
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const randBit=()=>Math.random()<.5?0:1, randBasis=()=>Math.random()<.5?'Z':'X';
-  const stateBasis=s=>(s==='0'||s==='1')?'Z':'X'; const stateBit=s=>(s==='0'||s==='+')?0:1;
-  const bitToOutcome=(bit,basis)=>basis==='Z'?String(bit):(bit===0?'+':'−');
+  const stateBasis=s=>(s==='0'||s==='1')?'Z':'X'; const stateBit=s=>(s==='0'||s==='+')?1:0;
+  const bitToOutcome=(bit,basis)=>String(bit);
   function measurePreparedState(state,basis){const prep=stateBasis(state);const bit=prep===basis?stateBit(state):randBit();return{bit,outcome:bitToOutcome(bit,basis),deterministic:prep===basis}}
   $$('.tab').forEach(btn=>btn.addEventListener('click',()=>{$$('.tab').forEach(b=>b.classList.toggle('active',b===btn));$$('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab))}));
   let selectedState='0',selectedBasis='Z';
   function mark(selector,key,val){$$(selector).forEach(b=>b.classList.toggle('selected',b.dataset[key]===val))} mark('#stateChoices .choice','state',selectedState);mark('#basisChoices .choice','basis',selectedBasis);
   $$('#stateChoices .choice').forEach(b=>b.addEventListener('click',()=>{selectedState=b.dataset.state;mark('#stateChoices .choice','state',selectedState);$('#ruleResult').classList.add('hidden');$('#hundredResult').classList.add('hidden')}));
   $$('#basisChoices .choice').forEach(b=>b.addEventListener('click',()=>{selectedBasis=b.dataset.basis;mark('#basisChoices .choice','basis',selectedBasis);$('#ruleResult').classList.add('hidden');$('#hundredResult').classList.add('hidden')}));
-  $('#measureBtn').addEventListener('click',()=>{const r=measurePreparedState(selectedState,selectedBasis);$('#ruleOutcome').textContent=r.outcome;$('#ruleExplanation').textContent=r.deterministic?'入力状態と測定基底が対応しているので、結果は確定します。':'入力状態と測定基底が異なるため、2つの結果がそれぞれ50%の確率で現れます。';$('#ruleResult').classList.remove('hidden')});
-  $('#hundredBtn').addEventListener('click',()=>{let c0=0,c1=0;for(let i=0;i<100;i++){const r=measurePreparedState(selectedState,selectedBasis);r.bit===0?c0++:c1++}const a=bitToOutcome(0,selectedBasis),b=bitToOutcome(1,selectedBasis);$('#hundredResult').innerHTML=`<div style="font-size:20px;font-weight:800">${a}：${c0} 回　　${b}：${c1} 回</div><div class="muted" style="margin-top:6px">${stateBasis(selectedState)===selectedBasis?'同じ基底なので、100回とも同じ結果になります。':'異なる基底なので、およそ半分ずつになります。毎回少しずつ結果が変わります。'}</div>`;$('#hundredResult').classList.remove('hidden')});
+  $('#measureBtn').addEventListener('click',()=>{const r=measurePreparedState(selectedState,selectedBasis);$('#ruleOutcome').textContent=r.bit===1?'光子が検出されました（1）':'光子は検出されませんでした（0）';$('#ruleExplanation').textContent=r.deterministic?'光子の偏光と偏光板の向きが対応しているので、結果は確定します。':'光子の偏光と偏光板の向きが45°ずれているため、検出される場合とされない場合がそれぞれ50%の確率で現れます。';$('#ruleResult').classList.remove('hidden')});
+  $('#hundredBtn').addEventListener('click',()=>{let c0=0,c1=0;for(let i=0;i<100;i++){const r=measurePreparedState(selectedState,selectedBasis);r.bit===0?c0++:c1++}$('#hundredResult').innerHTML=`<div style="font-size:22px;font-weight:800">光子は <span style="font-size:34px">${c1}</span> 個検出されました</div><div class="muted" style="margin-top:6px">${stateBasis(selectedState)===selectedBasis?'偏光と偏光板の向きが対応しているので、100個とも同じ結果になります。':'偏光と偏光板の向きが45°ずれているので、およそ半分の光子が検出されます。毎回少しずつ結果が変わります。'}</div>`;$('#hundredResult').classList.remove('hidden')});
+  const stateLabel=s=>({"0":"│ 縦（1, ＋）","1":"─ 横（0, ＋)","+":"／ 斜め上（1, ×）","-":"＼ 斜め下（0, ×）"}[s]);
+  const stateShort=s=>({"0":"縦（1, ＋）","1":"横（0, ＋）","+":"斜め上（1, ×）","-":"斜め下（0, ×）"}[s]);
+  const basisLabel=b=>b==='Z'?'＋':'×';
   let alice=[],records=[],idx=0,waitingNext=false;
-  function makeAliceSequence(){return Array.from({length:10},(_,i)=>{const bit=randBit(),basis=randBasis(),state=basis==='Z'?(bit===0?'0':'1'):(bit===0?'+':'-');return{n:i+1,bit,basis,state}})}
-  function startBB84(){alice=makeAliceSequence();records=[];idx=0;waitingNext=false;$('#bb84Intro').classList.add('hidden');$('#bb84Reveal').classList.add('hidden');$('#bb84Game').classList.remove('hidden');showPhoton()}
-  function showPhoton(){$('#photonNumber').textContent=idx+1;$('#progressBar').style.width=`${idx*10}%`;$('#bbSingleResult').classList.add('hidden');$$('.bbBasis').forEach(b=>{b.disabled=false;b.classList.remove('selected')});waitingNext=false}
-  $$('.bbBasis').forEach(btn=>btn.addEventListener('click',()=>{if(waitingNext)return;waitingNext=true;$$('.bbBasis').forEach(b=>{b.disabled=true;b.classList.toggle('selected',b===btn)});const bobBasis=btn.dataset.basis,a=alice[idx],r=measurePreparedState(a.state,bobBasis);records.push({n:a.n,aliceBit:a.bit,aliceBasis:a.basis,aliceState:a.state,bobBasis,bobBit:r.bit,bobOutcome:r.outcome,keep:a.basis===bobBasis});$('#bbOutcome').textContent=r.outcome;$('#bbSingleResult').classList.remove('hidden');$('#progressBar').style.width=`${(idx+1)*10}%`;$('#nextPhoton').textContent=idx===9?'Alice の基底を公開する':'次の光子へ'}));
+
+  function resetBB84Views(){
+    $('#bb84Intro').classList.remove('hidden');
+    $('#aliceGame').classList.add('hidden');
+    $('#bobIntro').classList.add('hidden');
+    $('#bb84Game').classList.add('hidden');
+    $('#bb84Reveal').classList.add('hidden');
+    $('#aliceConfirm').classList.add('hidden');
+    alice=[];records=[];idx=0;waitingNext=false;
+  }
+
+  function startAlice(){
+    alice=[];records=[];idx=0;waitingNext=false;
+    $('#bb84Intro').classList.add('hidden');
+    $('#aliceGame').classList.remove('hidden');
+    $('#bobIntro').classList.add('hidden');
+    $('#bb84Game').classList.add('hidden');
+    $('#bb84Reveal').classList.add('hidden');
+    $('#aliceConfirm').classList.add('hidden');
+    showAliceChoice();
+  }
+
+  function showAliceChoice(){
+    $('#alicePhotonNumber').textContent=alice.length+1;
+    $('#aliceProgressBar').style.width=`${alice.length*10}%`;
+    $('#aliceChosen').classList.add('hidden');
+    $$('.aliceState').forEach(b=>{b.disabled=false;b.classList.remove('selected')});
+  }
+
+  $$('.aliceState').forEach(btn=>btn.addEventListener('click',()=>{
+    const state=btn.dataset.state;
+    alice.push({n:alice.length+1,state,bit:stateBit(state),basis:stateBasis(state)});
+    $$('.aliceState').forEach(b=>{b.disabled=true;b.classList.toggle('selected',b===btn)});
+    $('#aliceProgressBar').style.width=`${alice.length*10}%`;
+    $('#aliceChosen').innerHTML=`<b>${stateLabel(state)}</b> を選びました。`;
+    $('#aliceChosen').classList.remove('hidden');
+    setTimeout(()=>{
+      if(alice.length<10){showAliceChoice()}else{
+        $('#aliceGame').classList.add('hidden');
+        $('#bobIntro').classList.remove('hidden');
+      }
+    },350);
+  }));
+
+  function startBob(){
+    records=[];idx=0;waitingNext=false;
+    $('#bobIntro').classList.add('hidden');
+    $('#bb84Game').classList.remove('hidden');
+    showPhoton();
+  }
+
+  function showPhoton(){
+    $('#photonNumber').textContent=idx+1;
+    $('#progressBar').style.width=`${idx*10}%`;
+    $('#bbSingleResult').classList.add('hidden');
+    $$('.bbBasis').forEach(b=>{b.disabled=false;b.classList.remove('selected')});
+    waitingNext=false;
+  }
+
+  $$('.bbBasis').forEach(btn=>btn.addEventListener('click',()=>{
+    if(waitingNext)return;
+    waitingNext=true;
+    $$('.bbBasis').forEach(b=>{b.disabled=true;b.classList.toggle('selected',b===btn)});
+    const bobBasis=btn.dataset.basis,a=alice[idx],r=measurePreparedState(a.state,bobBasis);
+    records.push({n:a.n,aliceBit:a.bit,aliceBasis:a.basis,aliceState:a.state,bobBasis,bobBit:r.bit,keep:a.basis===bobBasis});
+    $('#bbOutcome').textContent=r.bit===1?'光子が検出されました（1）':'光子は検出されませんでした（0）';
+    $('#bbSingleResult').classList.remove('hidden');
+    $('#progressBar').style.width=`${(idx+1)*10}%`;
+    $('#nextPhoton').textContent=idx===9?'Alice が光子のタイプを公開する':'次の光子へ';
+  }));
+
   $('#nextPhoton').addEventListener('click',()=>{if(idx<9){idx++;showPhoton()}else reveal()});
-  function reveal(){$('#bb84Game').classList.add('hidden');$('#bb84Reveal').classList.remove('hidden');const tbody=$('#resultBody');tbody.innerHTML='';records.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${r.n}</td><td>${r.aliceBit}</td><td>${r.aliceBasis==='Z'?'0/1 (Z)':'+/− (X)'}</td><td>${r.bobBasis==='Z'?'0/1 (Z)':'+/− (X)'}</td><td>${r.bobOutcome}</td><td><span class="badge ${r.keep?'keep':'drop'}">${r.keep?'✓ 採用':'× 捨てる'}</span></td>`;tbody.appendChild(tr)});const kept=records.filter(r=>r.keep),key=kept.map(r=>r.aliceBit).join('');$('#secretKey').textContent=key||'—';$('#keyMessage').innerHTML=key?`おめでとうございます。Alice と Bob は同じ秘密鍵 <b>「${key}」</b> を共有できました。<br><span class="muted">同じ基底で測定したとき、Bob の結果は Alice のビットと一致します。</span>`:'今回は偶然、同じ基底を選んだ光子がありませんでした。もう一度挑戦してください。'}
-  $('#startBB84').addEventListener('click',startBB84);$('#restartBB84').addEventListener('click',startBB84);
+
+  function reveal(){
+    $('#bb84Game').classList.add('hidden');
+    $('#bb84Reveal').classList.remove('hidden');
+    const tbody=$('#resultBody');tbody.innerHTML='';
+    records.forEach(r=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${r.n}</td><td>${r.aliceBasis==='Z'?'＋':'×'}</td><td>${r.bobBasis==='Z'?'│ 縦（＋）':'／ 斜め上（×）'}</td><td>${r.bobBit===1?'検出（1）':'非検出（0）'}</td><td><span class="badge ${r.keep?'keep':'drop'}">${r.keep?'✓ 採用':'× 捨てる'}</span></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function showAliceConfirmation(){
+    $('#bb84Reveal').classList.add('hidden');
+    $('#aliceConfirm').classList.remove('hidden');
+    const tbody=$('#aliceConfirmBody');tbody.innerHTML='';
+    records.forEach(r=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${r.n}</td><td>${stateShort(r.aliceState)}</td><td>${r.bobBasis==='Z'?'│ 縦（＋）':'／ 斜め上（×）'}</td><td><span class="badge ${r.keep?'keep':'drop'}">${r.keep?'✓ 採用':'× 捨てる'}</span></td>`;
+      tbody.appendChild(tr);
+    });
+    const kept=records.filter(r=>r.keep),key=kept.map(r=>r.aliceBit).join('');
+    $('#aliceKey').textContent=key||'—';
+    $('#aliceKeyMessage').innerHTML=key?`おめでとうございます。Alice と Bob は同じ共通鍵 <b>「${key}」</b> を共有できました。`:'今回は偶然、同じ向きを選んだ光子がありませんでした。もう一度挑戦してください。';
+  }
+
+  $('#startAlice').addEventListener('click',startAlice);
+  $('#startBob').addEventListener('click',startBob);
+  $('#backToAlice').addEventListener('click',showAliceConfirmation);
+  $('#restartBB84').addEventListener('click',resetBB84Views);
 })();
 </script>
 </body>
